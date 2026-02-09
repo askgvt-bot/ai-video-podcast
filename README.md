@@ -20,21 +20,45 @@ Automated video podcast generation with AI hosts using ByteDance OmniHuman for l
                                                    │
                                                    ▼
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│  Final MP4   │◀────│ Video Stitch │◀────│  OmniHuman   │
-│  (ffmpeg)    │     │ (ffmpeg)     │     │  (fal.ai)    │
+│  Final MP4   │◀────│ Video Stitch │◀────│ InfiniteTalk │
+│  (ffmpeg)    │     │ (ffmpeg)     │     │  (RunPod)    │
 └──────────────┘     └──────────────┘     └──────────────┘
 ```
 
+## Video Generation Options
+
+### 1. RunPod InfiniteTalk (Recommended)
+- **Unlimited video length** - Perfect for long-form podcasts
+- **Self-hosted** - Use your own RunPod account
+- **~30x cheaper** than commercial APIs
+- See `runpod-worker/README.md` for setup
+
+### 2. fal.ai OmniHuman (Fallback)
+- **Commercial API** - No setup required
+- **30-second max** per request
+- **Expensive** - $0.14/second
+
 ## Cost Estimate
+
+### Option 1: RunPod Self-Hosted (Recommended) ✅
+
+| Component | Cost | Per 20-min Episode |
+|-----------|------|-------------------|
+| RunPod A100 | $1.39/hr | ~$3 (2hr processing) |
+| RunPod L40S | $0.79/hr | ~$2.40 (3hr processing) |
+| ElevenLabs Pro | $0.30/1k chars | ~$3 |
+| Brave API | Included | $0 |
+| **Total** | | **~$5-6/episode** |
+
+### Option 2: fal.ai OmniHuman (Expensive)
 
 | Component | Cost | Per 20-min Episode |
 |-----------|------|-------------------|
 | OmniHuman | $0.14/sec | ~$168 |
 | ElevenLabs Pro | $0.30/1k chars | ~$3 |
-| Brave API | Included | $0 |
 | **Total** | | **~$171/episode** |
 
-> Note: OmniHuman has 30-second max per request, so videos are generated in segments and stitched.
+> **RunPod is ~30x cheaper!** Use InfiniteTalk on RunPod for production.
 
 ## Setup
 
