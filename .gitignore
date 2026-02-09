@@ -1,0 +1,35 @@
+# Environment
+.env
+.env.local
+*.pyc
+__pycache__/
+.venv/
+venv/
+
+# API Keys - NEVER commit these
+**/secrets/
+*.key
+
+# Generated content (large files)
+episodes/*/audio/
+episodes/*/video/
+episodes/*/*.mp4
+outputs/*.mp4
+outputs/*.mp3
+
+# Keep structure but not generated files
+!episodes/.gitkeep
+!outputs/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.tmp
+*.log
