@@ -1,0 +1,56 @@
+[BOTH]
+Welcome back to the GVT AI Podcast, your weekly dose of AI news and insights. I'm Nick.
+
+[JESSICA:split]
+And I'm Jessica! We've got some fascinating stories to dive into today, so let's get started.
+
+[NICK]
+Kicking things off with the dueling giants, Anthropic and OpenAI. Anthropic just released Claude Opus 4.6, and barely 20 minutes later, OpenAI dropped GPT-5.3 Codex. It's like an AI arms race!
+
+[JESSICA]
+It sure is. Claude Opus 4.6 boasts improvements in task completion, especially in coding and finance. Meanwhile, GPT-5.3 Codex stands out because OpenAI claims it's 25% faster than its predecessor.
+
+[NICK:split]
+And here's the kicker—OpenAI used early versions of GPT-5.3 to help create itself. That's like having a robot build another robot! It really changes the game for self-improving AI models. What do you think this means for the future of AI development?
+
+[JESSICA:split]
+It's groundbreaking. The idea that an AI could contribute to its own evolution could accelerate advancements even further. But it also raises questions about control and oversight as AI systems become more autonomous.
+
+[NICK]
+Switching gears now to the financial sector. There's been a $2 trillion wipeout in software stocks, yet the AI bull market remains undeterred. Bank of America forecasts massive direct debt issuance this year for AI companies.
+
+[JESSICA]
+It's fascinating. Despite the downside pressure, investments in AI infrastructure, like data centers and real estate, continue to surge. JPMorgan analysts call the selloff "overdone" and expect a rebound.
+
+[NICK:split]
+The market seems to be grappling with AI's disruptive potential. Software stocks reflect uncertainty, but the long-term bet on AI remains strong. It's like the dot com era all over again, but dealing with another level of technology.
+
+[JESSICA:split]
+Definitely! Now onto Anthropic's bold move at the Super Bowl. They ran an ad directly criticizing OpenAI for testing ads, with the tagline: "There is a time and place for ads. Your conversations with AI should not be one of them."
+
+[NICK]
+That's quite a statement about maintaining an ad-free experience, which might appeal to privacy-conscious users. However, it brings up the question of how these companies will monetize without ads.
+
+[JESSICA]
+Which ties into our next story—the Harvard Business Review's new research. They found that AI doesn't necessarily reduce work but intensifies it. Employees are working faster and tackling broader tasks.
+
+[NICK:split]
+It challenges the notion of AI as a simple productivity booster. Companies might need to rethink their adoption strategies to avoid overwhelming employees. Just because you can do more doesn't mean you should.
+
+[JESSICA:split]
+Agreed! Lastly, Anthropic launched a new legal AI tool, and it's shaking up European markets. It's ignited fears of job displacement in professional services, especially in the legal industry.
+
+[NICK:split]
+This reflects a broader trend of AI impacting white-collar jobs. The legal sector has been ripe for disruption, and now we're seeing tangible shifts happening. How can we balance innovation with workforce stability?
+
+[JESSICA:split]
+That's a big question for policymakers and companies to tackle as AI continues to evolve.
+
+[BOTH]
+That's all for today's episode of the GVT AI Podcast. Thanks for tuning in!
+
+[NICK:split]
+Don't forget to subscribe and give us a review if you enjoyed the show.
+
+[JESSICA:split]
+See you next week for more AI news and insights!

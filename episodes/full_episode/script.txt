@@ -1,0 +1,25 @@
+[BOTH] Welcome to the GVT AI Podcast! I'm Nick Halstead, and joining me as always is Jessica.
+
+[JESSICA] Hey everyone! We've got some huge stories this week. Elon Musk just made a massive move, Google's spending is through the roof, and there's a quantum computing breakthrough that could change everything.
+
+[NICK] Let's start with the big one. SpaceX is acquiring xAI, Elon's AI company. He's calling it the most ambitious vertically-integrated innovation engine on and off Earth.
+
+[JESSICA] On and off Earth! So we're talking AI, rockets, Starlink internet, and X all under one umbrella. That's a lot of power concentrated in one place.
+
+[NICK] It is. And the timing's interesting - this is ahead of a potential IPO. So investors could soon own a piece of everything from Mars missions to Grok.
+
+[JESSICA] Speaking of big spending, Google just announced they're doubling down on AI. We're talking up to 185 billion dollars in capital spending this year.
+
+[NICK] 185 billion! Their profits jumped 30 percent last quarter to 34.5 billion. They're clearly betting everything on winning the AI race.
+
+[JESSICA] Meanwhile, there's a fascinating shift happening at enterprise level. The AI Expo this week had a big theme: moving from pilots to production.
+
+[NICK] Right, companies are done with impressive demos. They want proof of ROI. If your AI project can't show financial returns, it's getting cut.
+
+[JESSICA] And on the research front, there's a breakthrough in quantum computing. A new light-based approach could finally help quantum computers scale up.
+
+[NICK] That's huge for AI long-term. Quantum computing could unlock training capabilities we can't even imagine today.
+
+[JESSICA] So to recap: Musk is building an empire, Google's spending like crazy, enterprises want results not demos, and quantum's getting closer.
+
+[NICK] It's an exciting time. Thanks for watching everyone! Subscribe and we'll see you next week.

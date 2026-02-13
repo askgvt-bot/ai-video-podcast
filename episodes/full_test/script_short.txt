@@ -1,0 +1,15 @@
+[NICK] Welcome to the GVT AI Podcast! I'm Nick, and this is Jessica.
+
+[JESSICA] Hey everyone! Big AI news this week.
+
+[NICK] OpenAI just announced GPT-5 with video understanding.
+
+[JESSICA] The demos look incredible. Real-time video analysis!
+
+[NICK] And Google DeepMind published their adaptive reasoning paper.
+
+[JESSICA] AI that knows when to think harder. Love it.
+
+[NICK] Thanks for watching! See you next time.
+
+[JESSICA] Don't forget to subscribe!

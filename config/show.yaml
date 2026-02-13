@@ -1,0 +1,236 @@
+# ============================================
+# GVT AI Podcast - Show Configuration
+# ============================================
+# This file defines everything needed to generate episodes:
+# - Host definitions (voices, images, personalities)
+# - Show structure (intro, outro, segments)
+# - Output settings
+# ============================================
+
+show:
+  name: "GVT AI Podcast"
+  tagline: "Your weekly dose of AI news and insights"
+  channel: "@gvtaipodcast"
+  
+  # Default episode settings
+  defaults:
+    target_duration_minutes: 5
+    segments_min: 8
+    segments_max: 15
+    layout_variety: true  # Mix solo and split-screen shots
+
+# ============================================
+# HOST DEFINITIONS
+# ============================================
+hosts:
+  nick:
+    name: "Nick"
+    full_name: "Nick Halstead"
+    role: "host"
+    personality: |
+      Tech entrepreneur and founder. Brings industry experience and 
+      business perspective. Tends to focus on implications, market impact,
+      and real-world applications. Conversational but insightful.
+    
+    # ElevenLabs voice
+    voice:
+      provider: "elevenlabs"
+      voice_id: "GrNNsFdkHNTI3okQHTz3"  # Nick Halstead (cloned 2026-02-10)
+      model: "eleven_turbo_v2_5"
+      settings:
+        stability: 0.5
+        similarity_boost: 0.75
+    
+    # Images for different layouts
+    images:
+      solo: "hosts/reference/nick_host_left_single.png"      # Full screen solo shot
+      half: "hosts/reference/nick_half_front.png"            # For split-screen (front-facing)
+      thumbnail: "hosts/reference/nick_thumbnail.png"        # For YouTube thumbnails
+    
+    # Script generation hints
+    speaking_style:
+      - "Uses analogies and real-world examples"
+      - "Often references his startup experience"
+      - "Asks thought-provoking questions"
+      - "Likes to dig into business implications"
+
+  jessica:
+    name: "Jessica"
+    full_name: "Jessica"
+    role: "co-host"
+    personality: |
+      AI-generated co-host. Enthusiastic about technology, brings energy
+      and keeps the conversation flowing. Good at summarizing complex topics
+      and asking clarifying questions. Balances Nick's business focus with
+      technical curiosity.
+    
+    voice:
+      provider: "elevenlabs"
+      voice_id: "WAhoMTNdLdMoq1j3wf3I"  # Hope
+      model: "eleven_turbo_v2_5"
+      settings:
+        stability: 0.5
+        similarity_boost: 0.75
+    
+    images:
+      solo: "hosts/reference/jessica_host_right_single.png"
+      half: "hosts/reference/jessica_half_front.png"
+      thumbnail: "hosts/reference/jessica_thumbnail.png"
+    
+    speaking_style:
+      - "Enthusiastic and engaging"
+      - "Good at summarizing technical concepts"
+      - "Asks follow-up questions"
+      - "Brings optimism about AI possibilities"
+
+# ============================================
+# SHOW STRUCTURE
+# ============================================
+structure:
+  intro:
+    layout: "split_screen"
+    template: |
+      Welcome to the {show_name}! I'm {host1_name}.
+    co_host_response: |
+      And I'm {host2_name}! {topical_hook}
+  
+  segments:
+    # How to structure each news story
+    pattern:
+      - speaker: "nick"
+        role: "introduce"
+        description: "Introduce the story with key facts"
+      - speaker: "jessica"  
+        role: "react"
+        description: "React and add context or ask questions"
+      - speaker: "nick"
+        role: "analyze"
+        description: "Provide analysis or implications"
+      - speaker: "jessica"
+        role: "bridge"
+        description: "Bridge to next topic or add final thought"
+    
+    # Layout preferences per segment type
+    layouts:
+      introduce: "speaker_solo"      # Full screen on speaker
+      react: "speaker_solo"
+      analyze: "split_screen"        # Both visible for discussion
+      bridge: "speaker_solo"
+  
+  outro:
+    layout: "split_screen"
+    template: |
+      That's all for today's {show_name}. Thanks for watching!
+    co_host_response: |
+      Don't forget to subscribe and hit the bell. See you next time!
+
+# ============================================
+# SCRIPT GENERATION SETTINGS
+# ============================================
+script_generation:
+  model: "claude-3-5-sonnet"  # or "gpt-4o"
+  
+  system_prompt: |
+    You are a podcast script writer for {show_name}.
+    
+    HOSTS:
+    {host_descriptions}
+    
+    STYLE GUIDELINES:
+    - Conversational, not scripted-sounding
+    - Each segment should flow naturally into the next
+    - Include genuine reactions and follow-up questions
+    - Mix technical depth with accessible explanations
+    - Total runtime target: {target_duration} minutes
+    - Aim for {segment_count} segments
+    
+    OUTPUT FORMAT:
+    Use these tags for speaker/layout:
+    [NICK] - Nick speaking, solo shot
+    [JESSICA] - Jessica speaking, solo shot
+    [BOTH] - Either host, split-screen
+    [NICK:split] - Nick speaking, split-screen
+    [JESSICA:split] - Jessica speaking, split-screen
+  
+  # Topics to always try to cover
+  recurring_segments:
+    - "Big tech company news (OpenAI, Google, Meta, etc.)"
+    - "Open source / research papers"
+    - "Hardware and infrastructure"
+    - "AI applications and products"
+    - "Industry implications"
+
+# ============================================
+# OUTPUT SETTINGS
+# ============================================
+output:
+  video:
+    width: 1920
+    height: 1080
+    fps: 25
+    codec: "libx264"
+    crf: 23
+    
+  audio:
+    sample_rate: 44100
+    bitrate: "192k"
+    codec: "aac"
+  
+  # Where to save outputs
+  paths:
+    episodes: "episodes/"
+    temp: "temp/"
+    archive: "archive/"
+
+# ============================================
+# CLOUD SETTINGS
+# ============================================
+cloud:
+  runpod:
+    api_key_env: "RUNPOD_API_KEY"
+    template_id: "4vi2uitp63"  # Alchemist InfiniteTalk
+    default_gpu: "NVIDIA A40"
+    fallback_gpus:
+      - "NVIDIA RTX A6000"
+      - "NVIDIA L40"
+      - "NVIDIA GeForce RTX 4090"
+    max_pods: 4
+    auto_shutdown: true
+  
+  elevenlabs:
+    api_key_env: "ELEVENLABS_API_KEY"
+  
+  storage:
+    provider: "cloudflare_r2"
+    bucket: "gvt-podcast"
+    public_url: "https://podcast.gvt.ai"
+
+# ============================================
+# YOUTUBE SETTINGS  
+# ============================================
+youtube:
+  channel_id: "UCA35kotsFT1brdKfHu6y32w"
+  
+  title_template: "{show_name} - {date} - {headline}"
+  
+  description_template: |
+    {show_tagline}
+    
+    In this episode:
+    {topic_list}
+    
+    Timestamps:
+    {timestamps}
+    
+    🔔 Subscribe for daily AI news!
+    
+    #AI #ArtificialIntelligence #TechNews #AINews
+  
+  tags:
+    - "AI"
+    - "artificial intelligence"
+    - "tech news"
+    - "machine learning"
+    - "GPT"
+    - "OpenAI"
+    - "Google AI"

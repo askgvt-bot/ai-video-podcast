@@ -1,0 +1,25 @@
+{
+  "episodes": [
+    {
+      "date": "2026-02-09",
+      "topics": [
+        "Elon Musk SpaceX acquiring xAI merger",
+        "Google $185B AI capital spending infrastructure",
+        "Enterprise AI pilots to production shift ROI",
+        "Quantum computing light-based breakthrough"
+      ]
+    },
+    {
+      "date": "2026-02-10",
+      "topics": [
+        "Anthropic Claude Opus 4.6 vs OpenAI GPT-5.3 Codex release",
+        "$2 trillion software stock wipeout AI bull market",
+        "Trump administration AI data center compact",
+        "Anthropic anti-ad Super Bowl spot vs OpenAI ads",
+        "HBR research AI doesn't reduce work intensifies it",
+        "Anthropic legal AI tool European market impact"
+      ]
+    }
+  ],
+  "lookback_days": 7
+}

@@ -24,11 +24,12 @@ RUN git clone https://github.com/MeiGen-AI/InfiniteTalk.git /app/InfiniteTalk
 
 WORKDIR /app/InfiniteTalk
 
-# Install Python dependencies
-RUN pip install --no-cache-dir torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu124
-RUN pip install --no-cache-dir xformers==0.0.28 --index-url https://download.pytorch.org/whl/cu124
+# Install Python dependencies (base image already has PyTorch/CUDA)
+# Skip torch install - already in base image
+RUN pip install --no-cache-dir xformers --index-url https://download.pytorch.org/whl/cu124 || \
+    pip install --no-cache-dir xformers
 RUN pip install --no-cache-dir ninja psutil packaging wheel
-RUN pip install --no-cache-dir flash_attn==2.7.4.post1
+RUN pip install --no-cache-dir flash-attn --no-build-isolation || echo "flash-attn install failed, continuing"
 RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install --no-cache-dir runpod boto3 httpx
 

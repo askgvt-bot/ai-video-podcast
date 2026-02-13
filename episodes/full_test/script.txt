@@ -1,0 +1,23 @@
+[NICK] Welcome to the GVT AI Podcast! I'm Nick Halstead, and joining me as always is Jessica.
+
+[JESSICA] Hey everyone! Great to be here. Nick, there's been some incredible AI news this week.
+
+[NICK] Absolutely! Let's start with the big announcement from OpenAI. They've just revealed GPT-5 with native video understanding capabilities.
+
+[JESSICA] This is huge! The model can actually watch videos in real-time and answer questions about what's happening. The demos looked incredible.
+
+[NICK] What really stands out to me is the multimodal reasoning. It's not just watching the video - it understands context, makes predictions, and can explain what's likely to happen next.
+
+[JESSICA] And the implications for accessibility are massive. Real-time video descriptions for the visually impaired, automatic captioning that actually understands context.
+
+[NICK] Meanwhile, Google DeepMind dropped a fascinating paper on adaptive reasoning chains. The idea is that AI should know when to think harder.
+
+[JESSICA] Right! Instead of using the same amount of compute for every question, it dynamically allocates more reasoning steps for complex problems.
+
+[NICK] The efficiency gains are remarkable. They're reporting forty percent less compute for simple tasks while actually improving on the hard benchmarks.
+
+[JESSICA] That's the sweet spot everyone's been chasing - better AND cheaper at the same time.
+
+[NICK] That's all the time we have for today's episode. Thanks so much for watching the GVT AI Podcast.
+
+[JESSICA] Don't forget to subscribe and hit that notification bell. We'll see you in the next one!

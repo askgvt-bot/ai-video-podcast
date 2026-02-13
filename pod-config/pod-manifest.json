@@ -1,0 +1,78 @@
+{
+  "name": "InfiniteTalk Video Podcast Pod",
+  "created_from": "sh7mks7lgtbj9n",
+  "date": "2026-02-10",
+  "template_id": "im6qi46cgv",
+  "image": "promptalchemist/comfyui-docker-new:latest",
+  "gpu": "A40",
+  "volume_gb": 50,
+  "custom_nodes": [
+    "ComfyUI-Custom-Scripts",
+    "ComfyUI-Frame-Interpolation",
+    "ComfyUI-GGUF",
+    "ComfyUI-Impact-Pack",
+    "comfyui-inpaint-nodes",
+    "ComfyUI-Inspire-Pack",
+    "ComfyUI-KJNodes",
+    "ComfyUI-Logic",
+    "ComfyUI-Manager",
+    "ComfyUI-MelBandRoFormer",
+    "ComfyUI-SCAIL-Pose",
+    "ComfyUI-SeedVR2_VideoUpscaler",
+    "ComfyUI-segment-anything-2",
+    "ComfyUI-VideoHelperSuite",
+    "ComfyUI-VideoUpscale_WithModel",
+    "ComfyUI-WanAnimatePreprocess",
+    "ComfyUI-WanVideoWrapper",
+    "comfyui_controlnet_aux",
+    "ComfyUI_Custom_Nodes_AlekPet",
+    "ComfyUI_essentials",
+    "ComfyUI_IPAdapter_plus",
+    "ComfyUI_LayerStyle",
+    "ComfyUI_UltimateSDUpscale",
+    "rgthree-comfy",
+    "was-node-suite-comfyui"
+  ],
+  "critical_models": {
+    "text_encoders": [
+      {
+        "name": "umt5-xxl-enc-bf16.safetensors",
+        "size_gb": 11.4,
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/umt5-xxl-enc-bf16.safetensors",
+        "note": "REQUIRED - fp8 scaled version is NOT compatible with WanVideoWrapper"
+      },
+      {
+        "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "url": "template default - DO NOT USE for InfiniteTalk"
+      }
+    ],
+    "checkpoints": [
+      {
+        "name": "Wan2_1-InfiniteTalk-Single_fp8_e4m3fn_scaled_KJ.safetensors",
+        "note": "Single speaker InfiniteTalk model"
+      },
+      {
+        "name": "Wan2_1-InfiniteTalk-Multi_fp8_e5m2_scaled_KJ.safetensors",
+        "note": "Multi speaker model"
+      },
+      {
+        "name": "Wan2_1-I2V-14B-480p_fp8_e5m2_scaled_KJ.safetensors",
+        "note": "Base Wan2.1 I2V model"
+      }
+    ],
+    "other": [
+      "clip_vision_h.safetensors",
+      "wan_2.1_vae.safetensors",
+      "wav2vec2_large_english_fp16.safetensors",
+      "MelBandRoformer_fp32.safetensors",
+      "4x-UltraSharp.pth",
+      "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors"
+    ]
+  },
+  "setup_notes": [
+    "Template comes with fp8 T5 but NOT bf16 T5 - must download bf16 on first boot",
+    "480x480 is the native resolution for InfiniteTalk - do not use 640x640",
+    "Use sdpa attention, NOT sageattn (Triton compilation fails)",
+    "wav2vec2-chinese-base will auto-download on first use via DownloadAndLoadWav2VecModel node"
+  ]
+}

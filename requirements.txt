@@ -21,3 +21,4 @@ tqdm>=4.66.0
 
 # Cloud providers
 boto3>=1.34.0  # S3/R2 uploads
+aiohttp>=3.9.0
