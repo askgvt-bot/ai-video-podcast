@@ -246,9 +246,49 @@ async def generate_episode(
     
     # === STEP 4: Upload to YouTube (optional) ===
     if upload:
-        print(f"\n📤 YouTube upload not yet implemented")
-        # TODO: Implement YouTube upload
-        # result["youtube_url"] = upload_to_youtube(final_video, config)
+        print(f"\n📤 Uploading to YouTube...")
+        try:
+            from youtube_upload import get_authenticated_service, upload_video
+            
+            youtube = get_authenticated_service()
+            
+            # Build title and description from date and config
+            date_str = datetime.now().strftime("%B %d, %Y")
+            show_name = config.get("show", {}).get("name", "GVT AI Podcast")
+            title = f"{show_name} - {date_str}"
+            
+            # Build description from script (first few lines)
+            script_lines = script.strip().split("\n")
+            description_parts = [
+                f"🤖 {show_name} — Daily AI News",
+                f"📅 {date_str}",
+                "",
+                "Today's top AI stories, brought to you by Nick and Jessica.",
+                "",
+                "🔔 Subscribe for daily AI updates!",
+                "",
+                "#AI #ArtificialIntelligence #TechNews #AIPodcast",
+            ]
+            description = "\n".join(description_parts)
+            
+            tags = ["AI", "artificial intelligence", "tech news", "AI podcast", 
+                    "machine learning", "daily news", "GVT"]
+            
+            video_id, video_url = upload_video(
+                youtube,
+                final_video,
+                title=title,
+                description=description,
+                tags=tags,
+                privacy="public",
+            )
+            
+            result["youtube_id"] = video_id
+            result["youtube_url"] = video_url
+            print(f"   ✅ Uploaded: {video_url}")
+        except Exception as e:
+            print(f"   ❌ YouTube upload failed: {e}")
+            result["youtube_error"] = str(e)
     
     return result
 

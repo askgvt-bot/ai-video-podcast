@@ -5,7 +5,7 @@ Automated video podcast generation with AI hosts using ByteDance OmniHuman for l
 ## Features
 
 - **Multi-host conversations** - Alex & Jessica AI hosts discuss AI news
-- **ElevenLabs TTS** - Natural voice synthesis for each host  
+- **Voicebox TTS** - Local voice synthesis (Qwen3-TTS via MLX) for each host  
 - **OmniHuman video generation** - Lip-synced video from still images via fal.ai
 - **Automatic stitching** - Combines segments into full episode
 - **RSS feed** - Podcast distribution ready
@@ -15,7 +15,7 @@ Automated video podcast generation with AI hosts using ByteDance OmniHuman for l
 ```
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
 │  News Fetch  │────▶│ Script Gen   │────▶│  TTS Audio   │
-│  (Brave API) │     │ (Claude)     │     │ (ElevenLabs) │
+│  (Brave API) │     │ (Claude)     │     │ (Voicebox) │
 └──────────────┘     └──────────────┘     └──────────────┘
                                                    │
                                                    ▼
@@ -46,7 +46,7 @@ Automated video podcast generation with AI hosts using ByteDance OmniHuman for l
 |-----------|------|-------------------|
 | RunPod A100 | $1.39/hr | ~$3 (2hr processing) |
 | RunPod L40S | $0.79/hr | ~$2.40 (3hr processing) |
-| ElevenLabs Pro | $0.30/1k chars | ~$3 |
+| Voicebox Pro | $0.30/1k chars | ~$3 |
 | Brave API | Included | $0 |
 | **Total** | | **~$5-6/episode** |
 
@@ -55,7 +55,7 @@ Automated video podcast generation with AI hosts using ByteDance OmniHuman for l
 | Component | Cost | Per 20-min Episode |
 |-----------|------|-------------------|
 | OmniHuman | $0.14/sec | ~$168 |
-| ElevenLabs Pro | $0.30/1k chars | ~$3 |
+| Voicebox Pro | $0.30/1k chars | ~$3 |
 | **Total** | | **~$171/episode** |
 
 > **RunPod is ~30x cheaper!** Use InfiniteTalk on RunPod for production.
@@ -68,7 +68,7 @@ pip install -r requirements.txt
 
 # Set environment variables
 export FAL_KEY="your_fal_api_key"
-export ELEVEN_API_KEY="your_elevenlabs_key"
+export ELEVEN_API_KEY="your_voicebox_key"
 export BRAVE_API_KEY="your_brave_key"
 ```
 
@@ -121,7 +121,7 @@ ai-video-podcast/
 ## API References
 
 - [fal.ai OmniHuman](https://fal.ai/models/fal-ai/bytedance/omnihuman) - Video generation
-- [ElevenLabs](https://elevenlabs.io/docs) - Text-to-speech
+- [Voicebox](https://voicebox.io/docs) - Text-to-speech
 - [Brave Search](https://brave.com/search/api/) - News aggregation
 
 ## License

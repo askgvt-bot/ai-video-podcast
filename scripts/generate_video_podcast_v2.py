@@ -22,19 +22,24 @@ from typing import Literal
 
 # === CONFIGURATION ===
 COMFYUI_URL = "https://okzrfdtlyvcf57-8188.proxy.runpod.net"
-ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "sk_d44b9d2001f4a3a7b2b705e42a280ddb0563f1576e8c7ba4")
+# === TTS (Voicebox - local Qwen3-TTS via MLX) ===
+VOICEBOX_URL = os.environ.get("VOICEBOX_URL", "http://localhost:8100")
+VOICEBOX_PROFILES = {
+    "nick": "575ef790-8170-4a31-b217-aa5aac7f5872",
+    "jessica": "8089b4a7-5204-4122-be24-70b2c8fcdf4a",
+}
 
 # Host configurations
 HOSTS = {
     "nick": {
         "name": "Nick",
-        "voice_id": "pNInz6obpgDQGcFmaJgB",  # Adam
+        "voicebox_profile": VOICEBOX_PROFILES["nick"],
         "solo_image": "nick_host_left_single.png",
         "half_image": "nick_half_front.png",
     },
     "jessica": {
         "name": "Jessica", 
-        "voice_id": "WAhoMTNdLdMoq1j3wf3I",  # Hope - soft, sultry
+        "voicebox_profile": VOICEBOX_PROFILES["jessica"],
         "solo_image": "jessica_host_right_single.png",
         "half_image": "jessica_half_front.png",
     }
@@ -122,29 +127,38 @@ def parse_script(script_text: str) -> list[Segment]:
     return segments
 
 
-def generate_tts(text: str, voice_id: str, output_path: str) -> str:
-    """Generate TTS audio using ElevenLabs."""
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
-    headers = {
-        "xi-api-key": ELEVENLABS_API_KEY,
-        "Content-Type": "application/json"
-    }
-    data = {
-        "text": text,
-        "model_id": "eleven_turbo_v2_5",
-        "voice_settings": {
-            "stability": 0.5,
-            "similarity_boost": 0.75
-        }
-    }
+def generate_tts_voicebox(text: str, profile_id: str, output_path: str) -> str:
+    """Generate TTS audio using local Voicebox (Qwen3-TTS via MLX)."""
+    url = f"{VOICEBOX_URL}/generate"
+    data = {"text": text, "profile_id": profile_id, "language": "en"}
     
-    response = requests.post(url, headers=headers, json=data)
+    response = requests.post(url, json=data)
     response.raise_for_status()
+    result = response.json()
     
-    with open(output_path, 'wb') as f:
-        f.write(response.content)
+    audio_response = requests.get(f"{VOICEBOX_URL}/audio/{result['id']}")
+    audio_response.raise_for_status()
+    
+    wav_path = output_path.replace('.mp3', '.wav')
+    with open(wav_path, 'wb') as f:
+        f.write(audio_response.content)
+    
+    subprocess.run(['ffmpeg', '-y', '-i', wav_path, '-b:a', '192k', output_path],
+                    capture_output=True, check=True)
+    if os.path.exists(wav_path) and wav_path != output_path:
+        os.remove(wav_path)
     
     return output_path
+
+
+def generate_tts(text: str, output_path: str, speaker: str = None) -> str:
+    """Generate TTS audio using Voicebox."""
+    if speaker and speaker in VOICEBOX_PROFILES:
+        profile_id = VOICEBOX_PROFILES[speaker]
+    else:
+        profile_id = VOICEBOX_PROFILES["nick"]
+    print(f"  🎙️ Voicebox (local): {speaker or 'default'}")
+    return generate_tts_voicebox(text, profile_id, output_path)
 
 
 def upload_to_comfyui(file_path: str, subfolder: str = "") -> str:
@@ -349,7 +363,7 @@ def generate_podcast(
         
         # Generate TTS
         audio_path = output_dir / f"segment_{i:03d}_{segment.speaker}.mp3"
-        generate_tts(segment.text, host_config['voice_id'], str(audio_path))
+        generate_tts(segment.text, str(audio_path), speaker=segment.speaker)
         print(f"  ✓ Generated TTS: {audio_path}")
         
         # Upload audio
